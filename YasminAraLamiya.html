@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yasmin Ara Lamiya — UI/UX Designer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#141416',
+          ember: '#ee5424',
+          skyband: '#4f8ef0',
+        },
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          body: ['"Manrope"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body{font-family:'Manrope',sans-serif;}
+  h1,h2,h3,.font-display{font-family:'Plus Jakarta Sans',sans-serif;}
+  .marquee-track{display:flex; width:max-content; animation:scroll 22s linear infinite;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  .skillbar{position:relative;}
+  .skillbar .fill{position:relative;}
+  .skillbar .tag{position:absolute; top:-34px; background:#ee5424; color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:9999px;}
+  .skillbar .tag:after{content:''; position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); border:4px solid transparent; border-top-color:#ee5424;}
+  .card-hover{transition:transform .35s ease, box-shadow .35s ease;}
+  .card-hover:hover{transform:translateY(-6px);}
+  .step-card{transition:transform .25s ease, border-color .25s ease;}
+  .step-card:hover{transform:translateY(-3px); border-color:#ee5424;}
+  ::selection{background:#ee5424; color:#fff;}
+  .no-scrollbar{scrollbar-width:none; -ms-overflow-style:none;}
+  .no-scrollbar::-webkit-scrollbar{display:none;}
+</style>
+</head>
+<body class="bg-white text-ink">
+
+<!-- ================= NAVBAR ================= -->
+<header class="w-full pt-6 px-4 sm:px-8">
+  <nav class="max-w-5xl mx-auto bg-ink rounded-full flex items-center justify-between px-3 py-2 shadow-lg">
+    <div class="flex items-center gap-1">
+      <a href="#home" class="bg-ember text-white text-sm font-semibold px-5 py-2.5 rounded-full">Home</a>
+      <a href="#experience" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Experience</a>
+      <a href="#services" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Services</a>
+    </div>
+    <a href="#home" class="flex items-center gap-1.5 text-white font-display font-bold text-lg">
+      <span class="w-7 h-7 rounded-full bg-ember flex items-center justify-center text-sm">L</span>
+      Lamiya
+    </a>
+    <div class="flex items-center gap-1">
+      <a href="#resume" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Resume</a>
+      <a href="#process" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Projects</a>
+      <a href="#footer" class="hidden sm:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Contact</a>
+      <button aria-label="Toggle theme" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center justify-center text-white ml-1">☀</button>
+    </div>
+  </nav>
+</header>
+
+
+<!-- ================= HERO ================= -->
+<section id="home" class="relative overflow-hidden">
+  <div class="absolute -z-10 top-0 right-0 w-2/3 h-full bg-gradient-to-bl from-orange-100 via-orange-50 to-transparent"></div>
+
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-20">
+
+    <div class="relative">
+      <!-- eyebrow -->
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-8 h-px bg-ember"></span>
+        <span class="text-xs font-bold tracking-[0.25em] text-ember">AVAILABLE FOR NEW PROJECTS</span>
+      </div>
+
+      <!-- headline + floating badges -->
+      <div class="relative max-w-2xl">
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          I'm <span class="text-ember">Yasmin Ara Lamiya</span><br/>Product Designer
+        </h1>
+
+        <!-- avatar badge -->
+        <div class="hidden sm:flex absolute -right-6 top-1 items-center gap-2 bg-white rounded-full shadow-lg border border-black/5 pl-1.5 pr-4 py-1.5">
+          <span class="w-8 h-8 rounded-full bg-ember text-white text-xs font-bold flex items-center justify-center">YL</span>
+          <div class="leading-tight">
+            <p class="text-[11px] font-bold">Yasmin Ara Lamiya</p>
+            <p class="text-[10px] text-ink/50">UI/UX &amp; Product Designer</p>
+          </div>
+        </div>
+
+        <!-- rating badge -->
+        <div class="hidden sm:block absolute -right-2 top-24 bg-white rounded-2xl shadow-lg border border-black/5 px-4 py-2.5 text-center">
+          <p class="text-ember text-xs tracking-widest">★★★★★</p>
+          <p class="font-display text-base font-extrabold mt-0.5">5+ Years</p>
+          <p class="text-[10px] text-ink/45">Experience</p>
+        </div>
+      </div>
+
+      <div class="w-14 h-px bg-ink/15 my-7"></div>
+
+      <div class="flex flex-wrap items-start gap-x-16 gap-y-6 max-w-2xl">
+        <p class="text-ink/55 text-[15px] leading-relaxed max-w-xs">Senior UI/UX Designer crafting beautiful, usable products for brands and startups around the world.</p>
+        <div class="flex gap-8">
+          <div>
+            <p class="font-display text-2xl font-extrabold text-ember">12+</p>
+            <p class="text-[11px] font-semibold tracking-wide text-ink/45">SUCCESSFUL</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl font-extrabold text-ember">30+</p>
+            <p class="text-[11px] font-semibold tracking-wide text-ink/45">PROJECTS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- dark tools card -->
+      <div class="relative mt-10 bg-ink text-white rounded-[1.75rem] p-7 sm:p-9 max-w-4xl overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-ember/10"></div>
+
+        <p class="text-[11px] font-bold tracking-[0.2em] text-ember mb-3">TOOLS BEHIND MY DESIGN</p>
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold">I design experiences people love</h2>
+        <p class="text-sm text-white/45 mt-2 max-w-md">Send texts, GIFs, images, audio, or documents — all quick and secure.</p>
+
+        <div class="grid grid-cols-3 sm:grid-cols-7 gap-2.5 mt-6">
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+            <div><img src="Icon/figma.png"></div>
+            <p class="text-[11px] font-semibold text-center text-black leading-tight">Figma</p>
+          </div>
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+          <div><img src="Icon/photoshop.png"></div>            
+          <p class="text-[11px] font-semibold text-center text-black leading-tight">Photoshop</p>
+          </div>
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+          <div><img src="Icon/illustrator.png"></div>            
+          <p class="text-[11px] font-semibold text-center text-black leading-tight">Illustrator</p>
+            
+          </div>
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+            <div class="w-8 h-8 rounded-lg bg-pink-700 flex items-center justify-center text-white font-bold text-[10px]">Id</div>
+            <p class="text-[11px] font-semibold text-center text-black leading-tight">Indesign</p>
+          </div>
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+            <div><img src="Icon/xd.png"></div>            
+            <p class="text-[11px] font-semibold text-center text-black leading-tight"> Adobe XD</p>
+            
+          </div>
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+          <div><img src="Icon/aftereffect.png"></div>            
+          <p class="text-[11px] font-semibold text-center text-black leading-tight">Aftereffect</p>
+            
+          </div>
+          <div class="bg-white border border-white/10 rounded-xl p-2.5 flex flex-col items-center gap-1.5">
+            <div><img src="Icon/premierpro.png"></div>
+            <p class="text-[11px] font-semibold text-center text-black leading-tight">Premier Pro</p>
+            
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mt-7">
+          <div class="flex gap-2.5">
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="#process" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 transition text-white text-sm font-semibold px-5 py-3 rounded-full">View my work <span>↗</span></a>
+            <a href="#footer" class="inline-flex items-center bg-ember hover:bg-orange-600 transition text-white text-sm font-semibold px-6 py-3 rounded-full">Hire me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE STRIP ================= -->
+<div class="bg-skyband text-white py-3 overflow-hidden">
+  <div class="marquee-track text-sm font-semibold tracking-wide">
+    <div class="flex items-center gap-3 pr-3 shrink-0">
+      <span>UI/ UX Design</span><span>✦</span><span>App Design</span><span>✦</span><span>Dashboard</span><span>✦</span>
+      <span>Wireframe</span><span>✦</span><span>User Research</span><span>✦</span><span>Prototyping</span><span>✦</span>
+      <span>Branding</span><span>✦</span><span>UI/ UX Design</span><span>✦</span>
+    </div>
+    <div class="flex items-center gap-3 pr-3 shrink-0" aria-hidden="true">
+      <span>UI/ UX Design</span><span>✦</span><span>App Design</span><span>✦</span><span>Dashboard</span><span>✦</span>
+      <span>Wireframe</span><span>✦</span><span>User Research</span><span>✦</span><span>Prototyping</span><span>✦</span>
+      <span>Branding</span><span>✦</span><span>UI/ UX Design</span><span>✦</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- ================= SERVICES (DARK) ================= -->
+<section id="services" class="bg-ink text-white py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div class="flex items-end justify-between gap-6 mb-12">
+      <div class="text-center sm:text-left mx-auto sm:mx-0">
+        <h2 class="font-display text-3xl sm:4xl font-extrabold">My <span class="text-ember">Services</span></h2>
+        <p class="text-white/50 mt-3 max-w-md text-sm">Wireframing, prototyping, and user interface design for responsive web and mobile applications.</p>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <button id="svc-prev" aria-label="Previous services" class="w-10 h-10 rounded-full border border-white/15 hover:bg-white/10 hover:border-ember transition flex items-center justify-center">←</button>
+        <button id="svc-next" aria-label="Next services" class="w-10 h-10 rounded-full border border-white/15 hover:bg-white/10 hover:border-ember transition flex items-center justify-center">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="svc-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 px-6 sm:px-8 no-scrollbar scroll-smooth">
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">UI/ UX Design</h3></div>
+      <img src="img/slide1.png" class="w-full h-36 object-cover" alt="UI UX design mockup"/>
+    </div>
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">App Design</h3></div>
+      <img src="img/slide3.png" class="w-full h-36 object-cover" alt="Website design mockup"/>
+    </div>
+
+        <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">Website Design</h3></div>
+      <img src="img/slide6.png" class="w-full h-36 object-cover" alt="Website design mockup"/>
+    </div>
+
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">App Design</h3></div>
+      <div class="relative h-36 bg-gradient-to-br from-pink-500 to-fuchsia-600 p-3 flex flex-col justify-between">
+        <img src="img/slide3.png" class="w-full h-36 object-cover" alt="Website design mockup"/>
+      </div>
+    </div>
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">Dashboard Design</h3></div>
+      <div class="h-36 bg-white p-2">
+        <img src="img/slide4.png" class="w-full h-full object-cover rounded" alt="Dashboard design mockup"/>
+      </div>
+    </div>
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h4 class="font-regular text-sm">UX Research</h4></div>
+      <div class="relative h-36 bg-gradient-to-br from-purple-900 to-fuchsia-800 flex items-center justify-center">
+        <p class="text-white/90 font-display font-extrabold text-sm tracking-wide justify-center">Define research objectives.</p>
+        <p class="text-white/90 font-display font-extrabold text-sm tracking-wide">target users.</p>
+        <p class="text-white/90 font-display font-extrabold text-sm tracking-wide">Choose research methods.</p>
+        <p class="text-white/90 font-display font-extrabold text-sm tracking-wide">Analyze findings.</p>
+      </div>
+    </div>
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">Branding</h3></div>
+      <img src="img/slide6.png" class="w-full h-36 object-cover" alt="Branding design mockup"/>
+    </div>
+    <div class="service-card snap-start shrink-0 w-[220px] sm:w-[240px] card-hover bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4"><h3 class="font-semibold text-sm">Prototyping</h3></div>
+      <img src="img/slide7.png" class="w-full h-36 object-cover" alt="Prototyping mockup"/>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div id="svc-dots" class="flex justify-center gap-2 mt-8"></div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    const track = document.getElementById('svc-track');
+    const dotsWrap = document.getElementById('svc-dots');
+    const cards = Array.from(track.querySelectorAll('.service-card'));
+    const prevBtn = document.getElementById('svc-prev');
+    const nextBtn = document.getElementById('svc-next');
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Go to service ' + (i + 1));
+      dot.className = 'h-1.5 rounded-full transition-all duration-300 ' + (i === 0 ? 'w-6 bg-ember' : 'w-1.5 bg-white/30');
+      dot.addEventListener('click', () => {
+        cards[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      });
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function setActive(idx){
+      dots.forEach((d, i) => {
+        d.className = 'h-1.5 rounded-full transition-all duration-300 ' + (i === idx ? 'w-6 bg-ember' : 'w-1.5 bg-white/30');
+      });
+    }
+
+    function closestIndex(){
+      const trackLeft = track.scrollLeft;
+      let closest = 0, min = Infinity;
+      cards.forEach((c, i) => {
+        const dist = Math.abs(c.offsetLeft - track.offsetLeft - trackLeft);
+        if (dist < min){ min = dist; closest = i; }
+      });
+      return closest;
+    }
+
+    let scrollTimeout;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => setActive(closestIndex()), 80);
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      const idx = Math.max(0, closestIndex() - 1);
+      cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    });
+    nextBtn?.addEventListener('click', () => {
+      const idx = Math.min(cards.length - 1, closestIndex() + 1);
+      cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    });
+  })();
+</script>
+
+<!-- ================= WORK EXPERIENCE ================= -->
+<section id="experience" class="max-w-4xl mx-auto px-6 sm:px-8 py-20">
+  <h2 class="font-display text-3xl font-extrabold text-center mb-12">My <span class="text-ember">Work Experince</span></h2>
+
+  <ol class="relative border-l border-dashed border-ink/15 ml-3">
+    <li class="mb-10 ml-8 relative">
+      <span class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-ember flex items-center justify-center ring-4 ring-white">
+        <span class="w-2 h-2 rounded-full bg-white"></span>
+      </span>
+      <div class="grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+        <div>
+          <p class="font-bold text-sm">OPEDIA TECHNOLOGIES</p>
+          <p class="text-xs text-ink/40 mt-1">July 2025 – Present</p>
+        </div>
+        <div>
+          <p class="font-semibold">UI UX Designer</p>
+          <p class="text-sm text-ink/55 mt-1 leading-relaxed">Led end-to-end product design and mentored a team while shipping client work at scale.</p>
+        </div>
+      </div>
+    </li>
+    <li class="mb-10 ml-8 relative">
+      <span class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-ember flex items-center justify-center ring-4 ring-white">
+        <span class="w-2 h-2 rounded-full bg-white"></span>
+      </span>
+      <div class="grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+        <div>
+          <p class="font-bold text-sm">CODERS BUCKET</p>
+          <p class="text-xs text-ink/40 mt-1">Feb 2025 – Jun 2025</p>
+        </div>
+        <div>
+          <p class="font-semibold">UX Designer <span class="font-normal text-ink/50 text-sm">(temporary)</span></p>
+          <p class="text-sm text-ink/55 mt-1 leading-relaxed">Saas Product Design, Wireframe, UI Research, UI Design, prototype, UI Texting.</p>
+        </div>
+      </div>
+    </li>
+    <li class="mb-10 ml-8 relative">
+      <span class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-ember flex items-center justify-center ring-4 ring-white">
+        <span class="w-2 h-2 rounded-full bg-white"></span>
+      </span>
+      <div class="grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+        <div>
+          <p class="font-bold text-sm">THERAP BD Ltd.</p>
+          <p class="text-xs text-ink/40 mt-1">Dec 2023 – Jan 2025</p>
+        </div>
+        <div>
+          <p class="font-semibold">Web Designer</p>
+          <p class="text-sm text-ink/55 mt-1 leading-relaxed">Collaborated with product teams to redesign complex flows and user interface design for responsive Web Design.</p>
+        </div>
+      </div>
+    </li>
+    <li class="ml-8 relative">
+      <span class="absolute -left-[38px] top-0 w-6 h-6 rounded-full bg-ember flex items-center justify-center ring-4 ring-white">
+        <span class="w-2 h-2 rounded-full bg-white"></span>
+      </span>
+      <div class="grid sm:grid-cols-[180px_1fr] gap-2 sm:gap-8">
+        <div>
+          <p class="font-bold text-sm">LINK VISION SOFT</p>
+          <p class="text-xs text-ink/40 mt-1">Mar 2021 – Nov 2023</p>
+        </div>
+        <div>
+          <p class="font-semibold">UI UX Designer</p>
+          <p class="text-sm text-ink/55 mt-1 leading-relaxed">Wireframing, prototyping, and user interface design for responsive web and mobile applications.</p>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= RESUME BANNER ================= -->
+<section id="resume" class="relative bg-skyband overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 py-8 flex items-center justify-between relative z-10">
+    <h2 class="font-display text-white text-3xl sm:4xl font-extrabold">Resume</h2>
+    <a href="resume/YASMIN ARA LAMIYA Resume.pdf" class="inline-flex items-center gap-2 bg-ink text-white text-sm font-semibold px-6 py-3.5 rounded-full hover:bg-black transition">Download <span>⬇</span></a>
+  </div>
+</section>
+
+<!-- ================= WHY HIRE ME + SKILLS ================= -->
+<section class="max-w-5xl mx-auto px-6 sm:px-8 -mt-0 py-16">
+  <div class="bg-gray-50 rounded-3xl grid md:grid-cols-2 gap-10 p-8 sm:p-12">
+    <div>
+      <h3 class="font-display text-2xl font-extrabold">Why <span class="text-ember">Hire me</span>?</h3>
+      <p class="text-sm text-ink/55 mt-4 leading-relaxed">With a proven track record of successful UI/UX projects, I bring creativity, usability, and business insight into every design. I'm reliable, fast, and client-focused.</p>
+      <div class="flex gap-10 mt-7">
+        <div>
+          <p class="font-display text-2xl font-extrabold">30+</p>
+          <p class="text-xs text-ink/50">Project Completed</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl font-extrabold">4+ Years</p>
+          <p class="text-xs text-ink/50">Experience</p>
+        </div>
+      </div>
+      <a href="#footer" class="inline-block mt-7 bg-ember text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-orange-600 transition">Hire me</a>
+    </div>
+
+    <div>
+      <h3 class="font-display text-2xl font-extrabold mb-8">Skills</h3>
+      <div class="space-y-9">
+        <div class="skillbar">
+          <div class="tag" style="left:93%; transform:translateX(-100%);">95%</div>
+          <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden"><div class="fill h-full bg-skyband rounded-full" style="width:95%"></div></div>
+          <p class="text-sm font-medium mt-2 text-ink/70">UX research</p>
+        </div>
+        <div class="skillbar">
+          <div class="tag" style="left:93%; transform:translateX(-100%);">95%</div>
+          <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden"><div class="fill h-full bg-skyband rounded-full" style="width:95%"></div></div>
+          <p class="text-sm font-medium mt-2 text-ink/70">UX Strategy & Planing</p>
+        </div>
+        <div class="skillbar">
+          <div class="tag" style="left:93%; transform:translateX(-100%);">95%</div>
+          <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden"><div class="fill h-full bg-skyband rounded-full" style="width:95%"></div></div>
+          <p class="text-sm font-medium mt-2 text-ink/70">Wireframing</p>
+        </div>
+        <div class="skillbar">
+          <div class="tag" style="left:93%; transform:translateX(-100%);">95%</div>
+          <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden"><div class="fill h-full bg-skyband rounded-full" style="width:95%"></div></div>
+          <p class="text-sm font-medium mt-2 text-ink/70">Prototyping</p>
+        </div>
+
+        <div class="skillbar">
+          <div class="tag" style="left:93%; transform:translateX(-100%);">95%</div>
+          <div class="w-full h-2.5 rounded-full bg-gray-200 overflow-hidden"><div class="fill h-full bg-skyband rounded-full" style="width:95%"></div></div>
+          <p class="text-sm font-medium mt-2 text-ink/70">UX Testing</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK PROCESS ================= -->
+<section id="process" class="max-w-6xl mx-auto px-6 sm:px-8 py-16">
+  <div class="text-center mb-14">
+    <h2 class="font-display text-3xl font-extrabold">My <span class="text-ember">Work Process</span></h2>
+    <p class="text-ink/50 mt-3 max-w-md mx-auto text-sm">A simple, transparent process that keeps every project on track — from the first conversation to a product that's ready to ship.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-[1fr_260px_1fr] gap-8 items-start">
+    <!-- left column steps 1-4 -->
+    <div class="space-y-6">
+      <div class="step-card border border-gray-200 rounded-2xl p-5">
+        <p class="text-xs font-bold text-ink/40">Step 01 <span class="text-skyband font-semibold ml-1">UX Research</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">Every project starts with gathering user insights, aligning business goals, and analyzing the competitive landscape to build a strong design foundation.</p>
+      </div>
+      <div class="step-card border border-gray-200 rounded-2xl p-5 ml-6">
+        <p class="text-xs font-bold text-ink/40">Step 02 <span class="text-skyband font-semibold ml-1">Define & Ideation</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I transform research insights into clear problem statements, then brainstorm and prioritize user-centered solutions that align with business goals.</p>
+      </div>
+      <div class="step-card border border-gray-200 rounded-2xl p-5">
+        <p class="text-xs font-bold text-ink/40">Step 03 <span class="text-skyband font-semibold ml-1">Information Architecture</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I design a well-organized information architecture that helps users find what they need quickly and efficiently.</p>
+      </div>
+      <div class="step-card border border-gray-200 rounded-2xl p-5 ml-6">
+        <p class="text-xs font-bold text-ink/40">Step 04 <span class="text-skyband font-semibold ml-1">Wireframing</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I create low-fidelity wireframes that define layouts, workflows, and functionality, making it easier to refine the user experience before high-fidelity design.</p>
+      </div>
+    </div>
+
+    <!-- middle phone mockup -->
+    <div class="flex justify-center">
+      <div class="rounded-[2rem] overflow-hidden border-8 border-ink shadow-2xl w-56">
+        <img src="img/page.png" alt="Design process app screens" class="w-full h-[420px] object-cover"/>
+      </div>
+    </div>
+
+    <!-- right column steps 5-8, reversed order visually -->
+    <div class="space-y-6">
+      <div class="step-card border border-gray-200 rounded-2xl p-5">
+        <p class="text-xs font-bold text-ink/40">Step 08 <span class="text-skyband font-semibold ml-1">Usability Test & Support</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I test the design with users, gather feedback, and refine the experience to ensure it performs effectively.</p>
+      </div>
+      <div class="step-card border border-gray-200 rounded-2xl p-5 mr-6">
+        <p class="text-xs font-bold text-ink/40">Step 07 <span class="text-skyband font-semibold ml-1">Visual Design & UI Elements</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I design user-centered interfaces that are aesthetically pleasing, easy to use, and consistent with the product's visual language.</p>
+      </div>
+      <div class="step-card border border-gray-200 rounded-2xl p-5">
+        <p class="text-xs font-bold text-ink/40">Step 06 <span class="text-skyband font-semibold ml-1">Design System</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I create and maintain design systems by defining typography, colors, spacing, icons, components, and reusable UI patterns.</p>
+      </div>
+      <div class="step-card border border-gray-200 rounded-2xl p-5 mr-6">
+        <p class="text-xs font-bold text-ink/40">Step 05 <span class="text-skyband font-semibold ml-1">Interaction Ideation</span></p>
+        <p class="text-sm text-ink/55 mt-2 leading-relaxed">I design intuitive interactions and user journeys that make the product feel natural and engaging.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer" class="bg-ink text-white pt-16 pb-8 px-6 sm:px-8">
+  <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div class="lg:col-span-1">
+      <a href="#home" class="flex items-center gap-2 font-display font-bold text-xl">
+        <span class="w-7 h-7 rounded-full bg-ember flex items-center justify-center text-sm">Y</span>
+        Yasmin Ara Lamiya
+      </a>
+      <p class="text-sm text-white/50 mt-4 leading-relaxed">I'm Yasmin Ara Lamiya, working as a UI/UX designer focused on building clean, user-friendly web and mobile experiences. Let's work together to bring your ideas to reality.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-ember transition">f</a>
+        <a href="#" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-ember transition">w</a>
+        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-ember transition">▶</a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="text-ember font-semibold mb-4">Navigation</h4>
+      <ul class="space-y-2 text-sm text-white/60">
+        <li><a href="#home" class="hover:text-white">Home</a></li>
+        <li><a href="#services" class="hover:text-white">Service</a></li>
+        <li><a href="#resume" class="hover:text-white">Resume</a></li>
+        <li><a href="#process" class="hover:text-white">Project</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-ember font-semibold mb-4">Contact</h4>
+      <ul class="space-y-2 text-sm text-white/60">
+        <li>+8801768884106</li>
+        <li>lamiyahaque132@gmail.com</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-ember font-semibold mb-4">Get the latest information</h4>
+      <form class="flex" onsubmit="return false;">
+        <input type="email" placeholder="Email Address" class="flex-1 rounded-l-full px-4 py-2.5 text-sm text-ink outline-none" />
+        <button class="bg-ember px-4 rounded-r-full flex items-center justify-center">➤</button>
+      </form>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto border-t border-white/10 mt-10 pt-6 text-center text-xs text-white/30">
+    © 2026 Yasmin Ara Lamiya. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
