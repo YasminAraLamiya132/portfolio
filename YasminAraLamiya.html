@@ -45,26 +45,27 @@
 <body class="bg-white text-ink">
 
 <!-- ================= NAVBAR ================= -->
-<header class="w-full pt-6 px-4 sm:px-8">
-  <nav class="max-w-5xl mx-auto bg-ink rounded-full flex items-center justify-between px-3 py-2 shadow-lg">
+<header class="w-full pt-6 px-4 sm:px-8 relative z-50">
+  <nav class="max-w-5xl mx-auto bg-ink rounded-full flex items-center justify-between px-3 py-2 shadow-lg relative">
     <div class="flex items-center gap-1">
-      <a href="#home" class="bg-ember text-white text-sm font-semibold px-5 py-2.5 rounded-full">Home</a>
+      <a href="#home" class="bg-ember text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full">Home</a>
       <a href="#experience" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Experience</a>
       <a href="#services" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Services</a>
     </div>
-    <a href="#home" class="flex items-center gap-1.5 text-white font-display font-bold text-lg">
-      <span class="w-7 h-7 rounded-full bg-ember flex items-center justify-center text-sm">L</span>
-      Lamiya
+    <a href="#home" class="flex items-center gap-1.5 text-white font-display font-bold text-base sm:text-lg">
+      <span class="w-7 h-7 rounded-full bg-ember flex items-center justify-center text-sm shrink-0">L</span>
+      <span class="hidden xs:inline">Lamiya</span>
     </a>
     <div class="flex items-center gap-1">
       <a href="#resume" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Resume</a>
       <a href="#process" class="hidden md:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Projects</a>
       <a href="#footer" class="hidden sm:inline text-white/70 hover:text-white text-sm font-medium px-4 py-2.5">Contact</a>
-      <button aria-label="Toggle theme" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center justify-center text-white ml-1">☀</button>
+      <button id="theme-toggle" aria-label="Toggle theme" class="hidden sm:flex w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition items-center justify-center text-white ml-1">☀</button>
+      <button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center justify-center text-white ml-1">
+        <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
     </div>
-  </nav>
-</header>
-
 
 <!-- ================= HERO ================= -->
 <section id="home" class="relative overflow-hidden">
